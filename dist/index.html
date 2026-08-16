@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0a1a">
+    <title>Rádio Cristo Jesus</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="library.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>window.__APPWRITE_ENV__ = {"VITE_APPWRITE_CAPAS_BUCKET_ID":"musicas","VITE_APPWRITE_DATABASE_ID":"radio-cristo-jesus","VITE_APPWRITE_ENDPOINT":"https://nyc.cloud.appwrite.io/v1","VITE_APPWRITE_MUSICAS_BUCKET_ID":"musicas","VITE_APPWRITE_MUSICAS_TABLE_ID":"musicas","VITE_APPWRITE_PROJECT_ID":"6a81a844001e980b65a1"}</script>
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <div class="app" id="app">
+        <div class="bg-logo" id="bgLogo"></div>
+        <div class="overlay"></div>
+        <div class="grain"></div>
+
+        <!-- TOAST -->
+        <div class="toast" id="toast">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span id="toastText"></span>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- NAVEGAÇÃO PRINCIPAL -->
+            <nav class="main-nav" aria-label="Navegação principal">
+                <button class="nav-tab active" id="navRadio" role="tab" aria-selected="true" aria-controls="radioContent">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+                    <span>Rádio</span>
+                </button>
+                <button class="nav-tab" id="navLibrary" role="tab" aria-selected="false" aria-controls="libraryView">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    <span>Minha Biblioteca</span>
+                </button>
+            </nav>
+
+            <!-- HEADER -->
+            <div class="top-bar">
+                <button class="theme-btn" id="themeBtn" aria-label="Tema">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <div class="app-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="2" x2="12" y2="22"/><line x1="6" y1="8" x2="18" y2="8"/></svg>
+                    <span>Cristo Jesus</span>
+                </div>
+                <button class="theme-btn" id="fullscreenBtn" aria-label="Tela cheia">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+            </div>
+
+            <!-- BANNER -->
+            <div class="banner">
+                <div class="banner-glow"></div>
+                <div class="banner-header">
+                    <div class="banner-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <span class="banner-title">Programação de Domingos</span>
+                </div>
+                <div class="schedule-grid">
+                    <div class="schedule-item">
+                        <div class="schedule-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            <span>9:00</span>
+                        </div>
+                        <div class="schedule-info">
+                            <span class="schedule-label">Estudo Bíblico</span>
+                            <span class="schedule-sub">Manhã</span>
+                        </div>
+                    </div>
+                    <div class="schedule-divider"></div>
+                    <div class="schedule-item">
+                        <div class="schedule-time">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            <span>19:00</span>
+                        </div>
+                        <div class="schedule-info">
+                            <span class="schedule-label">Culto da Família</span>
+                            <span class="schedule-sub">Noite</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="address-section">
+                    <div class="address-divider">
+                        <span class="divider-line"></span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span class="divider-line"></span>
+                    </div>
+                    <p class="address-text">
+                        Rua Agusto Buzatti Filho, 204<br>
+                        <span class="address-highlight">Esquina com a Rua São Lucas</span><br>
+                        Jardim das Oliveiras — Machado, MG
+                    </p>
+                </div>
+            </div>
+
+            <!-- VERSÍCULO DO DIA -->
+            <div class="verse-card" id="verseCard">
+                <div class="verse-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <p class="verse-text" id="verseText">Carregando versículo...</p>
+                <button class="verse-share" id="verseShareBtn" aria-label="Compartilhar versículo">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                </button>
+            </div>
+
+            <!-- PLAYER -->
+            <div class="player">
+                <!-- EQUALIZER -->
+                <div class="equalizer" id="equalizer">
+                    <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                    <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                    <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                    <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                    <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                    <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+                    <div class="eq-bar"></div><div class="eq-bar"></div>
+                </div>
+
+                <!-- DISCO -->
+                <div class="disc-container">
+                    <div class="disc" id="disc">
+                        <div class="disc-inner">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.8"><line x1="12" y1="2" x2="12" y2="22"/><line x1="6" y1="8" x2="18" y2="8"/></svg>
+                        </div>
+                        <div class="disc-ring r1"></div>
+                        <div class="disc-ring r2"></div>
+                        <div class="disc-ring r3"></div>
+                    </div>
+                    <div class="disc-shadow"></div>
+                </div>
+
+                <!-- INFO -->
+                <div class="info">
+                    <div class="live-badge" id="liveBadge">
+                        <span class="live-dot"></span>
+                        <span>AO VIVO</span>
+                    </div>
+                    <h2 class="song-title" id="songTitle">Carregando...</h2>
+                    <p class="artist-name" id="artistName">Rádio Cristo Jesus</p>
+                </div>
+
+                <!-- PROGRESS -->
+                <div class="progress-bar-container">
+                    <div class="progress-bar"><div class="progress-glow"></div></div>
+                </div>
+
+                <!-- CONTROLES -->
+                <div class="controls">
+                    <button class="ctrl-btn" id="volumeBtn" aria-label="Volume">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    </button>
+                    <button class="play-btn" id="playBtn" aria-label="Play/Pause">
+                        <div class="play-ring"></div>
+                        <div class="play-bg"></div>
+                        <svg class="icon-play" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        <svg class="icon-pause" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </button>
+                    <button class="ctrl-btn" id="shareBtn" aria-label="Compartilhar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    </button>
+                </div>
+
+                <!-- VOLUME -->
+                <div class="volume-panel" id="volumePanel">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/></svg>
+                    <input type="range" id="volumeRange" min="0" max="100" value="80" class="vol-range">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </div>
+            </div>
+
+            <!-- ORAÇÃO -->
+            <button class="prayer-btn" id="prayerBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+                <span>Enviar Pedido de Oração</span>
+            </button>
+
+            <!-- ======= MINHA BIBLIOTECA ======= -->
+            <section class="library-view" id="libraryView" role="tabpanel" aria-label="Minha Biblioteca">
+                <div class="lib-header">
+                    <div class="lib-header-text">
+                        <h1 class="lib-title">Minha Biblioteca</h1>
+                        <p class="lib-subtitle">Gerencie e reproduza suas músicas da Radio Cristo Jesus</p>
+                    </div>
+                    <button class="lib-add-btn" id="libAddBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span>Adicionar músicas</span>
+                    </button>
+                </div>
+
+                <div class="lib-stats">
+                    <div class="stat-card">
+                        <span class="stat-icon">🎵</span>
+                        <div class="stat-info"><strong id="statSongs">0</strong><span>Músicas</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">🎤</span>
+                        <div class="stat-info"><strong id="statArtists">0</strong><span>Artistas</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">🏷️</span>
+                        <div class="stat-info"><strong id="statCategories">0</strong><span>Categorias</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">💾</span>
+                        <div class="stat-info"><strong id="statStorage">0 B</strong><span>Armazenamento</span></div>
+                    </div>
+                </div>
+
+                <div class="lib-toolbar">
+                    <div class="lib-search">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="search" id="libSearch" placeholder="Pesquisar músicas..." aria-label="Pesquisar músicas" autocomplete="off">
+                    </div>
+                    <div class="lib-sort">
+                        <label class="sr-only" for="libSort">Ordenar por</label>
+                        <select id="libSort" aria-label="Ordenar por">
+                            <option value="recent">Mais recentes</option>
+                            <option value="oldest">Mais antigas</option>
+                            <option value="name">Nome</option>
+                            <option value="artist">Artista</option>
+                            <option value="category">Categoria</option>
+                            <option value="year">Ano</option>
+                        </select>
+                    </div>
+                    <button class="lib-cat-manage" id="libCatManage" title="Gerenciar categorias" aria-label="Gerenciar categorias">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                        <span>Categorias</span>
+                    </button>
+                </div>
+
+                <div class="lib-filters" id="libFilters" role="group" aria-label="Filtrar por categoria"></div>
+                <div class="lib-filters artist-filter" id="artistFilters" role="group" aria-label="Filtrar por artista"></div>
+
+                <div class="lib-list-wrap" id="libListWrap">
+                    <div class="lib-list-header">
+                        <span class="h-cover">#</span>
+                        <span class="h-title">Título</span>
+                        <span class="h-artist">Artista</span>
+                        <span class="h-album">Álbum</span>
+                        <span class="h-cat">Categoria</span>
+                        <span class="h-year">Ano</span>
+                        <span class="h-duration">Duração</span>
+                        <span class="h-actions">Ações</span>
+                    </div>
+                    <div class="lib-list" id="libList"></div>
+                </div>
+
+                <div class="lib-loading" id="libLoading">
+                    <div class="spinner" aria-hidden="true"></div>
+                    <span>Carregando biblioteca...</span>
+                </div>
+
+                <div class="lib-empty" id="libEmpty" hidden>
+                    <div class="empty-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    </div>
+                    <h3>Sua biblioteca ainda está vazia.</h3>
+                    <p>Adicione suas músicas favoritas para ouvi-las aqui.</p>
+                    <button class="lib-add-btn" id="libEmptyAddBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span>Adicionar primeira música</span>
+                    </button>
+                </div>
+
+                <div class="lib-error" id="libError" hidden></div>
+
+                <!-- PLAYER DA BIBLIOTECA -->
+                <div class="lib-player" id="libPlayer" aria-label="Player da biblioteca">
+                    <div class="lp-main-row">
+                        <div class="lp-cover" id="lpCover">
+                            <img id="lpCoverImg" src="logo.png" alt="Capa da música">
+                            <div class="lp-cover-eq" id="lpCoverEq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                        </div>
+                        <div class="lp-info">
+                            <div class="lp-title" id="lpTitle">Escolha uma música</div>
+                            <div class="lp-artist" id="lpArtist">Minha Biblioteca</div>
+                            <div class="lp-progress">
+                                <span class="lp-time" id="lpCur">0:00</span>
+                                <div class="lp-bar" id="lpBar" role="slider" tabindex="0" aria-label="Progresso da música" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                                    <div class="lp-bar-fill" id="lpBarFill"></div>
+                                    <div class="lp-bar-thumb" id="lpBarThumb"></div>
+                                </div>
+                                <span class="lp-time" id="lpDur">0:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lp-ctrl-row">
+                        <button class="lp-ctrl" id="lpShuffle" aria-label="Aleatório" aria-pressed="false" title="Aleatório"></button>
+                        <button class="lp-ctrl" id="lpPrev" aria-label="Música anterior" title="Anterior"></button>
+                        <button class="lp-play" id="lpPlay" aria-label="Tocar" title="Tocar/Pausar"></button>
+                        <button class="lp-ctrl" id="lpNext" aria-label="Próxima música" title="Próxima"></button>
+                        <button class="lp-ctrl" id="lpRepeat" aria-label="Repetir" aria-pressed="false" title="Repetir"></button>
+                    </div>
+                    <div class="lp-extra-row">
+                        <button class="lp-ctrl" id="lpQueueBtn" aria-label="Abrir fila de reprodução" title="Fila de reprodução"></button>
+                        <button class="lp-ctrl" id="lpVolumeBtn" aria-label="Volume" title="Volume"></button>
+                        <div class="lp-vol" id="lpVol">
+                            <input type="range" id="lpVolRange" min="0" max="100" value="80" aria-label="Volume da biblioteca">
+                        </div>
+                        <span class="lp-metainfo" id="lpMetaInfo"></span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- MODAL ORAÇÃO -->
+        <div class="modal-overlay" id="prayerModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Pedido de Oração</h3>
+                    <button class="modal-close" id="modalClose">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                <textarea class="modal-input" id="prayerInput" placeholder="Escreva seu pedido de oração aqui..." rows="5"></textarea>
+                <input class="modal-input name-input" id="prayerName" type="text" placeholder="Seu nome (opcional)">
+                <button class="modal-send" id="prayerSend">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    <span>Enviar via WhatsApp</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- FILA DE REPRODUÇÃO DA BIBLIOTECA -->
+        <div class="queue-drawer" id="queueDrawer" role="dialog" aria-label="Fila de reprodução">
+            <div class="qd-head">
+                <h3>Fila de reprodução</h3>
+                <div class="qd-head-actions">
+                    <button id="qdClear" aria-label="Limpar fila" title="Limpar fila">Limpar</button>
+                    <button id="qdClose" aria-label="Fechar fila" title="Fechar">✕</button>
+                </div>
+            </div>
+            <div class="qd-empty" id="qdEmpty">A fila está vazia. Adicione músicas para ouvi-las aqui.</div>
+            <div class="qd-list" id="qdList"></div>
+        </div>
+
+        <!-- MODAL UPLOAD -->
+        <div class="modal-overlay lib-modal" id="uploadModal">
+            <div class="modal lib-upload-modal">
+                <div class="modal-header">
+                    <h3>Adicionar músicas</h3>
+                    <button class="modal-close" data-close="uploadModal" aria-label="Fechar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Selecionar músicas">
+                    <div class="dz-icon">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </div>
+                    <p class="dz-title">Adicione suas músicas</p>
+                    <p class="dz-sub">Arraste os arquivos para esta área ou selecione no seu computador.</p>
+                    <button class="dz-btn" id="dzBtn" type="button">Selecionar arquivos</button>
+                    <input type="file" id="fileInput" accept=".mp3,.wav,.ogg,.m4a,.aac,audio/*" multiple hidden>
+                </div>
+                <div class="upload-list" id="uploadList"></div>
+                <div class="upload-actions">
+                    <button id="upSaveAll" class="up-save-all" type="button">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        <span>Enviar todas</span>
+                    </button>
+                    <button id="upClose" class="up-close" type="button">Fechar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL FORMULÁRIO (EDIÇÃO) -->
+        <div class="modal-overlay lib-modal" id="musicModal">
+            <div class="modal lib-form-modal">
+                <div class="modal-header">
+                    <h3 id="musicModalTitle">Editar música</h3>
+                    <button class="modal-close" data-close="musicModal" aria-label="Fechar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                <div class="lib-form" id="musicForm"></div>
+            </div>
+        </div>
+
+        <!-- MODAL CONFIRMAÇÃO -->
+        <div class="modal-overlay lib-modal" id="confirmModal">
+            <div class="modal confirm-card">
+                <div class="confirm-icon">🗑️</div>
+                <h3 id="confirmTitle">Tem certeza que deseja excluir esta música?</h3>
+                <p id="confirmText">Esta ação não poderá ser desfeita.</p>
+                <div class="confirm-actions">
+                    <button id="confirmCancel" class="confirm-cancel" type="button">Cancelar</button>
+                    <button id="confirmOk" class="confirm-ok" type="button">Excluir música</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL ADMIN -->
+        <div class="modal-overlay lib-modal" id="adminModal">
+            <div class="modal admin-card">
+                <div class="modal-header">
+                    <h3>Acesso do administrador</h3>
+                    <button class="modal-close" data-close="adminModal" aria-label="Fechar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                <p class="admin-hint">Entre com a conta de administrador para adicionar ou gerenciar as músicas.</p>
+                <input class="modal-input" id="adminEmail" type="email" autocomplete="email" placeholder="E-mail do administrador">
+                <input class="modal-input" id="adminPassword" type="password" autocomplete="current-password" placeholder="Senha">
+                <button class="modal-send" id="adminSubmit" type="button">Entrar</button>
+            </div>
+        </div>
+
+        <!-- MODAL CATEGORIAS -->
+        <div class="modal-overlay lib-modal" id="categoryModal">
+            <div class="modal cat-modal">
+                <div class="modal-header">
+                    <h3>Gerenciar categorias</h3>
+                    <button class="modal-close" data-close="categoryModal" aria-label="Fechar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                <div class="cat-add">
+                    <input class="modal-input" id="catName" type="text" placeholder="Nova categoria" autocomplete="off">
+                    <button id="catAdd" class="cat-add-btn" type="button">Adicionar</button>
+                </div>
+                <div class="cat-list" id="catList"></div>
+            </div>
+        </div>
+
+        <!-- FULLSCREEN PLAYER -->
+        <div class="fullscreen-player" id="fullscreenPlayer">
+            <div class="fs-bg" id="fsBg"></div>
+            <div class="fs-overlay"></div>
+            <div class="fs-content">
+                <button class="fs-close" id="fsClose">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+
+                <div class="fs-visualizer" id="fsVisualizer">
+                    <div class="fs-bar"></div><div class="fs-bar"></div><div class="fs-bar"></div>
+                    <div class="fs-bar"></div><div class="fs-bar"></div><div class="fs-bar"></div>
+                    <div class="fs-bar"></div><div class="fs-bar"></div><div class="fs-bar"></div>
+                    <div class="fs-bar"></div><div class="fs-bar"></div><div class="fs-bar"></div>
+                    <div class="fs-bar"></div><div class="fs-bar"></div><div class="fs-bar"></div>
+                    <div class="fs-bar"></div><div class="fs-bar"></div><div class="fs-bar"></div>
+                    <div class="fs-bar"></div><div class="fs-bar"></div><div class="fs-bar"></div>
+                    <div class="fs-bar"></div><div class="fs-bar"></div><div class="fs-bar"></div>
+                    <div class="fs-bar"></div><div class="fs-bar"></div><div class="fs-bar"></div>
+                    <div class="fs-bar"></div><div class="fs-bar"></div><div class="fs-bar"></div>
+                </div>
+
+                <div class="fs-disc-container">
+                    <div class="fs-disc" id="fsDisc">
+                        <div class="fs-disc-inner">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7"><line x1="12" y1="2" x2="12" y2="22"/><line x1="6" y1="8" x2="18" y2="8"/></svg>
+                        </div>
+                        <div class="fs-disc-ring r1"></div>
+                        <div class="fs-disc-ring r2"></div>
+                        <div class="fs-disc-ring r3"></div>
+                    </div>
+                </div>
+
+                <div class="fs-info">
+                    <div class="live-badge" id="fsLiveBadge">
+                        <span class="live-dot"></span><span>AO VIVO</span>
+                    </div>
+                    <h2 class="fs-title" id="fsTitle">Carregando...</h2>
+                    <p class="fs-artist" id="fsArtist">Rádio Cristo Jesus</p>
+                </div>
+
+                <div class="fs-controls">
+                    <button class="fs-ctrl" id="fsVolumeBtn">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    </button>
+                    <button class="fs-play" id="fsPlayBtn">
+                        <div class="fs-play-bg"></div>
+                        <svg class="icon-play" width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        <svg class="icon-pause" width="36" height="36" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </button>
+                    <button class="fs-ctrl" id="fsShareBtn">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    </button>
+                </div>
+
+                <div class="fs-volume" id="fsVolumePanel">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/></svg>
+                    <input type="range" id="fsVolumeRange" min="0" max="100" value="80" class="vol-range">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </div>
+
+                <div class="fs-history">
+                    <span class="fs-history-label">Últimas músicas</span>
+                    <div class="fs-history-list" id="fsHistoryList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" preload="none"></audio>
+    <audio id="musicAudio" preload="none"></audio>
+    <script src="https://cdn.jsdelivr.net/npm/jsmediatags@3.9.5/dist/jsmediatags.min.js"></script>
+    <script src="vendor/appwrite.iife.js"></script>
+    <script src="config.js"></script>
+    <script src="musicService.js"></script>
+    <script src="script.js"></script>
+    <script src="library.js"></script>
+    <script>
+        // Registra o PWA (apenas quando online via http/https; não em file://)
+        if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('sw.js').catch(function () {});
+            });
+        }
+    </script>
+</body>
+</html>
